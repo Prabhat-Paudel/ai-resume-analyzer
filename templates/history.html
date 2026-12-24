@@ -1,0 +1,78 @@
+
+{% extends "base.html" %}
+
+{% block title %}Analysis History{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1>Job Analysis History</h1>
+
+    <p>View your previous resume and job matching results.</p>
+
+    <hr>
+
+    {% if analyses %}
+
+        <table border="1" cellpadding="10">
+
+            <thead>
+                <tr>
+                    <th>Job Title</th>
+                    <th>Match Score</th>
+                    <th>Matched Skills</th>
+                    <th>Missing Skills</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for analysis in analyses %}
+
+                    <tr>
+
+                        <td>{{ analysis.job_title }}</td>
+
+                        <td>{{ analysis.match_score }}%</td>
+
+                        <td>
+                            {% for skill in analysis.matched_skills or [] %}
+                                {{ skill }}{% if not loop.last %}, {% endif %}
+                            {% endfor %}
+                        </td>
+
+                        <td>
+                            {% for skill in analysis.missing_skills or [] %}
+                                {{ skill }}{% if not loop.last %}, {% endif %}
+                            {% endfor %}
+                        </td>
+
+                        <td>
+                            {{ analysis.created_at.strftime('%Y-%m-%d') }}
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    {% else %}
+
+        <p>You have not completed any job analyses yet.</p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="{{ url_for('dashboard') }}">
+        Back to Dashboard
+    </a>
+
+</div>
+
+{% endblock %}
