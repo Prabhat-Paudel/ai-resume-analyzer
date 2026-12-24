@@ -1,0 +1,96 @@
+
+{% extends "base.html" %}
+
+{% block title %}Job Match Result{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1>Job Match Result</h1>
+
+    <h3>{{ analysis.job_title }}</h3>
+
+    <hr>
+
+    <h2>Resume Match Score</h2>
+
+    <h1>{{ analysis.match_score }}%</h1>
+
+    <p>
+        Your resume matches
+        {{ analysis.match_score }}%
+        of the detected job skills.
+    </p>
+
+    <hr>
+
+    <h2>Matched Skills</h2>
+
+    {% if analysis.matched_skills %}
+
+        <ul>
+            {% for skill in analysis.matched_skills %}
+                <li>{{ skill }}</li>
+            {% endfor %}
+        </ul>
+
+    {% else %}
+
+        <p>No matching skills found.</p>
+
+    {% endif %}
+
+    <hr>
+
+    <h2>Missing Skills</h2>
+
+    {% if analysis.missing_skills %}
+
+        <ul>
+            {% for skill in analysis.missing_skills %}
+                <li>{{ skill }}</li>
+            {% endfor %}
+        </ul>
+
+    {% else %}
+
+        <p>No missing skills detected.</p>
+
+    {% endif %}
+
+    <hr>
+
+    <h2>Improvement Suggestions</h2>
+
+    {% if analysis.suggestions %}
+
+        <ul>
+            {% for suggestion in analysis.suggestions %}
+                <li>{{ suggestion }}</li>
+            {% endfor %}
+        </ul>
+
+    {% endif %}
+
+    <hr>
+
+    <a href="{{ url_for('job_match', resume_id=analysis.resume_id) }}">
+        Analyze Another Job
+    </a>
+
+    <br><br>
+
+    <a href="{{ url_for('history') }}">
+        View Analysis History
+    </a>
+
+    <br><br>
+
+    <a href="{{ url_for('dashboard') }}">
+        Back to Dashboard
+    </a>
+
+</div>
+
+{% endblock %}
