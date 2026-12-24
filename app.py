@@ -389,10 +389,12 @@ def analysis_result(resume_id):
 # JOB MATCHING
 # --------------------------------------------------
 
+
 @app.route("/job-match/<int:resume_id>", methods=["GET", "POST"])
 @login_required
 def job_match(resume_id):
 
+    # Find the selected resume belonging to the logged-in user
     resume = Resume.query.filter_by(
         id=resume_id,
         user_id=current_user.id
@@ -409,17 +411,23 @@ def job_match(resume_id):
         ).strip()
 
         if not job_title or not job_description:
-            flash("Please enter the job title and description.", "danger")
+
+            flash(
+                "Please enter both job title and job description.",
+                "danger"
+            )
 
             return redirect(
                 url_for("job_match", resume_id=resume.id)
             )
 
+        # Compare resume skills with job requirements
         result = match_job(
             resume.skills or [],
             job_description
         )
 
+        # Create analysis record
         analysis = Analysis(
             user_id=current_user.id,
             resume_id=resume.id,
@@ -436,18 +444,23 @@ def job_match(resume_id):
             db.session.add(analysis)
             db.session.commit()
 
+            # Display saved result
             return render_template(
-                "job_match.html",
-                resume=resume,
-                result=result,
-                analysis=analysis
+                "job_match_result.html",
+                analysis=analysis,
+                resume=resume
             )
 
         except Exception:
+
             db.session.rollback()
+
             app.logger.exception("Job matching failed")
 
-            flash("Unable to save job analysis.", "danger")
+            flash(
+                "Unable to save job analysis.",
+                "danger"
+            )
 
             return redirect(
                 url_for("job_match", resume_id=resume.id)
