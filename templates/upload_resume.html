@@ -5,26 +5,28 @@
 
 {% block content %}
 
-<div class="container">
+<div class="page-container">
 
-    <h1>Upload Your Resume</h1>
+    <div class="page-heading">
+        <p class="eyebrow">RESUME ANALYSIS</p>
+        <h1>Upload Your Resume</h1>
+        <p>Let our analyzer extract your skills and prepare your resume for job matching.</p>
+    </div>
 
-    <p>
-        Upload your resume in PDF format.
-        Our system will extract your information
-        and identify your skills.
-    </p>
+    <div class="upload-card">
 
-    <form
-        method="POST"
-        action="{{ url_for('upload_resume') }}"
-        enctype="multipart/form-data"
-    >
+        <div class="upload-icon">📄</div>
 
-        <div class="form-group">
+        <h2>Upload your PDF resume</h2>
 
-            <label for="resume">
-                Select Your Resume (PDF)
+        <p>Choose a PDF file up to 5 MB.</p>
+
+        <form method="POST"
+              action="{{ url_for('upload_resume') }}"
+              enctype="multipart/form-data">
+
+            <label for="resume" class="file-label">
+                Choose PDF File
             </label>
 
             <input
@@ -35,20 +37,31 @@
                 required
             >
 
-        </div>
+            <p id="file-name" class="file-name">
+                No file selected
+            </p>
 
-        <button type="submit">
-            Upload and Analyze
-        </button>
+            <button type="submit" class="primary-btn full-btn">
+                Upload and Analyze
+            </button>
 
-    </form>
+        </form>
 
-    <br>
+    </div>
 
-    <a href="{{ url_for('dashboard') }}">
-        Back to Dashboard
+    <a href="{{ url_for('dashboard') }}" class="back-link">
+        ← Back to Dashboard
     </a>
 
 </div>
+
+<script>
+const resumeInput = document.getElementById("resume");
+
+resumeInput.addEventListener("change", function () {
+    document.getElementById("file-name").textContent =
+        this.files.length ? this.files[0].name : "No file selected";
+});
+</script>
 
 {% endblock %}
