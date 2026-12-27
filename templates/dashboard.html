@@ -1,158 +1,117 @@
+
 {% extends "base.html" %}
 
 {% block title %}Dashboard | AI Resume Analyzer{% endblock %}
 
 {% block content %}
 
-<div class="container dashboard-container">
+<div class="dashboard-container">
 
-    <div class="mb-4">
-
-        <h2>Welcome, {{ current_user.username }}! 👋</h2>
-
-        <p class="text-muted">
-            Manage your resumes and analyze your job compatibility.
-        </p>
-
-    </div>
-
-
-    <!-- STATISTICS -->
-
-    <div class="row g-4 mb-5">
-
-        <div class="col-md-4">
-
-            <div class="stat-card">
-
-                <h5>Total Resumes</h5>
-
-                <h2>{{ total_resumes }}</h2>
-
-            </div>
-
+    <div class="welcome-section">
+        <div>
+            <p class="eyebrow">YOUR PERSONAL CAREER ASSISTANT</p>
+            <h1>Welcome back, {{ current_user.username }}!</h1>
+            <p>Analyze your resume and discover better career opportunities.</p>
         </div>
 
-
-        <div class="col-md-4">
-
-            <div class="stat-card">
-
-                <h5>Total Analyses</h5>
-
-                <h2>{{ total_analyses }}</h2>
-
-            </div>
-
-        </div>
-
-
-        <div class="col-md-4">
-
-            <div class="stat-card">
-
-                <h5>Average Match</h5>
-
-                <h2>{{ average_match }}%</h2>
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <!-- QUICK ACTIONS -->
-
-    <div class="dashboard-actions mb-5">
-
-        <h4>Quick Actions</h4>
-
-        <p class="text-muted">
-            Start analyzing your resume.
-        </p>
-
-        <a href="{{ url_for('upload_resume') }}">
-            Upload Resume
+        <a href="{{ url_for('upload_resume') }}" class="primary-btn">
+            + Upload Resume
         </a>
+    </div>
 
-        <a href="#" class="btn btn-outline-primary">
-            Job Matcher
-        </a>
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-icon purple">📄</div>
+            <p>Total Resumes</p>
+            <h2>{{ total_resumes }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon blue">📊</div>
+            <p>Job Analyses</p>
+            <h2>{{ total_analyses }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon green">🎯</div>
+            <p>Average Match Score</p>
+            <h2>{{ average_score }}%</h2>
+        </div>
 
     </div>
 
+    <div class="section-heading">
+        <div>
+            <h2>Recent Job Analyses</h2>
+            <p>Your latest resume matching activities.</p>
+        </div>
 
-    <!-- RECENT ANALYSIS -->
+        <a href="{{ url_for('history') }}">View All →</a>
+    </div>
 
-    <div class="card shadow-sm border-0 p-4">
+    <div class="table-card">
 
-        <h4 class="mb-3">Latest Resume Analyses</h4>
+        {% if recent_analyses %}
 
-        {% if latest_analyses %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Job Title</th>
+                    <th>Match Score</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
 
-            <div class="table-responsive">
-
-                <table class="table table-hover">
-
-                    <thead>
-                        <tr>
-                            <th>Job Title</th>
-                            <th>Match Score</th>
-                            <th>Date</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-
-                        {% for analysis in latest_analyses %}
-
-                            <tr>
-
-                                <td>{{ analysis.job_title }}</td>
-
-                                <td>
-                                    <span class="badge bg-success">
-                                        {{ analysis.match_score }}%
-                                    </span>
-                                </td>
-
-                                <td>
-                                    {{ analysis.created_at.strftime('%Y-%m-%d') }}
-                                </td>
-
-                            </tr>
-
-                        {% endfor %}
-
-                    </tbody>
-
-                </table>
-
-            </div>
+            <tbody>
+                {% for analysis in recent_analyses %}
+                <tr>
+                    <td>{{ analysis.job_title }}</td>
+                    <td>
+                        <span class="score-badge">
+                            {{ analysis.match_score }}%
+                        </span>
+                    </td>
+                    <td>
+                        {{ analysis.created_at.strftime('%Y-%m-%d') }}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
 
         {% else %}
 
-            <p class="text-muted">
-                No resume analyses yet. Start by uploading your resume.
-            </p>
+        <div class="empty-state">
+            <div class="empty-icon">📁</div>
+            <h3>No analyses yet</h3>
+            <p>Upload your resume and compare it with a job description.</p>
+
+            <a href="{{ url_for('upload_resume') }}" class="primary-btn">
+                Start Analyzing
+            </a>
+        </div>
 
         {% endif %}
 
     </div>
 
+    <div class="quick-actions">
+
+        <a href="{{ url_for('upload_resume') }}" class="action-card">
+            <span>📄</span>
+            <h3>Upload Resume</h3>
+            <p>Upload and extract skills from your PDF.</p>
+        </a>
+
+        <a href="{{ url_for('history') }}" class="action-card">
+            <span>📊</span>
+            <h3>Analysis History</h3>
+            <p>Review your previous job matching reports.</p>
+        </a>
+
+    </div>
+
 </div>
-
-<br><br>
-
-<a href="{{ url_for('upload_resume') }}">
-    Upload Resume
-</a>
-
-<br><br>
-
-<a href="{{ url_for('history') }}">
-    Analysis History
-</a>
 
 {% endblock %}
