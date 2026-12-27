@@ -1,95 +1,102 @@
+
 {% extends "base.html" %}
 
 {% block title %}Register | AI Resume Analyzer{% endblock %}
 
 {% block content %}
 
-<div class="auth-container">
+<div class="auth-page">
 
     <div class="auth-card">
 
-        <div class="text-center mb-4">
+        <div class="auth-brand">
 
-            <h2>Create Account</h2>
+            <div class="auth-logo">AI</div>
 
-            <p class="text-muted">
-                Join AI Resume Analyzer today
-            </p>
+            <h1>Create Account</h1>
+
+            <p>Join AI Resume Analyzer and improve your career opportunities.</p>
 
         </div>
 
         <form method="POST" action="{{ url_for('register') }}">
 
-            <div class="mb-3">
-                <label class="form-label">Username</label>
+            <div class="auth-field">
+                <label for="username">Username</label>
 
                 <input
                     type="text"
+                    id="username"
                     name="username"
-                    class="form-control"
-                    placeholder="Enter username"
+                    placeholder="Enter your username"
+                    autocomplete="username"
                     minlength="3"
                     maxlength="80"
                     required
                 >
             </div>
 
-            <div class="mb-3">
-                <label class="form-label">Email Address</label>
+            <div class="auth-field">
+                <label for="email">Email Address</label>
 
                 <input
                     type="email"
+                    id="email"
                     name="email"
-                    class="form-control"
-                    placeholder="Enter email"
+                    placeholder="Enter your email address"
+                    autocomplete="email"
                     required
                 >
             </div>
 
-            <div class="mb-3">
-                <label class="form-label">Password</label>
+            <div class="auth-field">
+                <label for="password">Password</label>
 
                 <input
                     type="password"
+                    id="password"
                     name="password"
-                    class="form-control"
-                    placeholder="Create password"
+                    placeholder="Create a password (minimum 8 characters)"
+                    autocomplete="new-password"
                     minlength="8"
                     required
                 >
             </div>
 
-            <div class="mb-4">
-                <label class="form-label">Confirm Password</label>
+            <div class="auth-field">
+                <label for="confirm_password">Confirm Password</label>
 
                 <input
                     type="password"
+                    id="confirm_password"
                     name="confirm_password"
-                    class="form-control"
-                    placeholder="Confirm password"
+                    placeholder="Enter your password again"
+                    autocomplete="new-password"
                     minlength="8"
                     required
                 >
             </div>
 
-            <button type="submit" class="btn btn-primary w-100">
-                Create Account
+            <button type="submit" class="auth-submit">
+                Create My Account
+                <span>→</span>
             </button>
 
         </form>
 
-        <div class="text-center mt-4">
-
-            <p>
-                Already have an account?
-
-                <a href="{{ url_for('login') }}">
-                    Login here
-                </a>
-            </p>
-
+        <div class="auth-divider">
+            <span>OR</span>
         </div>
 
+        <p class="auth-register">
+            Already have an account?
+            <a href="{{ url_for('login') }}">Login here</a>
+        </p>
+
+    </div>
+
+    <div class="auth-footer">
+        Powered by AI · Built for your career growth
     </div>
 
 </div>
