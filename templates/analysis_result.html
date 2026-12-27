@@ -5,54 +5,72 @@
 
 {% block content %}
 
-<div class="container">
+<div class="page-container">
 
-    <h1>Resume Analysis Result</h1>
+    <div class="page-heading">
+        <p class="eyebrow">ANALYSIS COMPLETE</p>
+        <h1>Your Resume Analysis</h1>
+        <p>Here are the skills detected in your uploaded resume.</p>
+    </div>
 
-    <h3>Uploaded Resume</h3>
+    <div class="result-card">
 
-    <p>{{ resume.filename }}</p>
+        <div class="result-header">
+            <div>
+                <p class="muted">Uploaded Resume</p>
+                <h3>{{ resume.filename }}</h3>
+            </div>
 
-    <hr>
+            <span class="status-badge">Processed</span>
+        </div>
 
-    <h2>Detected Skills</h2>
+        <hr>
 
-    {% if resume.skills %}
+        <h2>Detected Skills</h2>
 
-        <ul>
-            {% for skill in resume.skills %}
-                <li>{{ skill }}</li>
-            {% endfor %}
-        </ul>
+        {% if resume.skills %}
 
-    {% else %}
+            <div class="skills-container">
+                {% for skill in resume.skills %}
+                    <span class="skill-badge">{{ skill }}</span>
+                {% endfor %}
+            </div>
 
-        <p>No skills were detected in your resume.</p>
+            <p class="muted">
+                {{ resume.skills|length }} skills detected
+            </p>
 
-    {% endif %}
+        {% else %}
 
-    <hr>
+            <p>No skills detected. Try uploading another resume.</p>
 
-    <h2>Extracted Resume Text</h2>
+        {% endif %}
 
-    <pre>{{ resume.extracted_text }}</pre>
+        <div class="action-buttons">
 
-    <br>
+            <a href="{{ url_for('job_match', resume_id=resume.id) }}"
+               class="primary-btn">
+                Match with Job
+            </a>
 
-    <a href="{{ url_for('upload_resume') }}">
-        Upload Another Resume
-    </a>
+            <a href="{{ url_for('upload_resume') }}"
+               class="secondary-btn">
+                Upload Another Resume
+            </a>
 
-    <br><br>
+        </div>
 
-    <a href="{{ url_for('dashboard') }}">
-        Back to Dashboard
-    </a>
+    </div>
+
+    <div class="result-card">
+        <h2>Extracted Resume Text</h2>
+
+        <details>
+            <summary>View extracted text</summary>
+            <pre class="resume-text">{{ resume.extracted_text }}</pre>
+        </details>
+    </div>
 
 </div>
-
-<a href="{{ url_for('job_match', resume_id=resume.id) }}">
-    Match Resume with a Job
-</a>
 
 {% endblock %}
