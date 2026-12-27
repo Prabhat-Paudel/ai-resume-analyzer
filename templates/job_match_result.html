@@ -5,91 +5,107 @@
 
 {% block content %}
 
-<div class="container">
+<div class="page-container">
 
-    <h1>Job Match Result</h1>
+    <div class="page-heading">
+        <p class="eyebrow">JOB COMPATIBILITY REPORT</p>
+        <h1>Job Match Results</h1>
+        <p>See how your resume compares with the job requirements.</p>
+    </div>
 
-    <h3>{{ analysis.job_title }}</h3>
+    <div class="result-card score-section">
 
-    <hr>
+        <p class="muted">Your Match Score</p>
 
-    <h2>Resume Match Score</h2>
+        <div class="score-circle"
+             style="--score: {{ analysis.match_score }}">
 
-    <h1>{{ analysis.match_score }}%</h1>
+            <div class="score-inner">
+                <h1>{{ analysis.match_score }}%</h1>
+                <p>Match</p>
+            </div>
 
-    <p>
-        Your resume matches
-        {{ analysis.match_score }}%
-        of the detected job skills.
-    </p>
+        </div>
 
-    <hr>
+        <h2>{{ analysis.job_title }}</h2>
 
-    <h2>Matched Skills</h2>
+        <p class="muted">
+            {{ analysis.matched_skills|length }}
+            matching skills out of
+            {{ (analysis.matched_skills|length) + (analysis.missing_skills|length) }}
+            detected required skills.
+        </p>
 
-    {% if analysis.matched_skills %}
+    </div>
 
-        <ul>
-            {% for skill in analysis.matched_skills %}
-                <li>{{ skill }}</li>
-            {% endfor %}
-        </ul>
+    <div class="two-column">
 
-    {% else %}
+        <div class="result-card">
+            <h2>Matched Skills</h2>
 
-        <p>No matching skills found.</p>
+            {% if analysis.matched_skills %}
 
-    {% endif %}
+                {% for skill in analysis.matched_skills %}
+                    <div class="skill-row matched">
+                        <span>✓</span> {{ skill }}
+                    </div>
+                {% endfor %}
 
-    <hr>
+            {% else %}
 
-    <h2>Missing Skills</h2>
+                <p>No matching skills found.</p>
 
-    {% if analysis.missing_skills %}
+            {% endif %}
 
-        <ul>
-            {% for skill in analysis.missing_skills %}
-                <li>{{ skill }}</li>
-            {% endfor %}
-        </ul>
+        </div>
 
-    {% else %}
+        <div class="result-card">
+            <h2>Missing Skills</h2>
 
-        <p>No missing skills detected.</p>
+            {% if analysis.missing_skills %}
 
-    {% endif %}
+                {% for skill in analysis.missing_skills %}
+                    <div class="skill-row missing">
+                        <span>!</span> {{ skill }}
+                    </div>
+                {% endfor %}
 
-    <hr>
+            {% else %}
 
-    <h2>Improvement Suggestions</h2>
+                <p>No missing skills detected.</p>
 
-    {% if analysis.suggestions %}
+            {% endif %}
 
-        <ul>
-            {% for suggestion in analysis.suggestions %}
-                <li>{{ suggestion }}</li>
-            {% endfor %}
-        </ul>
+        </div>
 
-    {% endif %}
+    </div>
 
-    <hr>
+    <div class="result-card">
+        <h2>Improvement Suggestions</h2>
 
-    <a href="{{ url_for('job_match', resume_id=analysis.resume_id) }}">
-        Analyze Another Job
-    </a>
+        {% for suggestion in analysis.suggestions %}
+            <div class="suggestion">
+                💡 {{ suggestion }}
+            </div>
+        {% endfor %}
+    </div>
 
-    <br><br>
+    <div class="action-buttons">
 
-    <a href="{{ url_for('history') }}">
-        View Analysis History
-    </a>
+        <a href="{{ url_for('job_match', resume_id=analysis.resume_id) }}"
+           class="primary-btn">
+            Analyze Another Job
+        </a>
 
-    <br><br>
+        <a href="{{ url_for('history') }}" class="secondary-btn">
+            View History
+        </a>
 
-    <a href="{{ url_for('dashboard') }}">
-        Back to Dashboard
-    </a>
+        <a href="{{ url_for('dashboard') }}" class="secondary-btn">
+            Dashboard
+        </a>
+
+    </div>
 
 </div>
 
